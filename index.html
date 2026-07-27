@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - MOD Nutrición Deportiva y Rendimiento Físico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 200px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo: Nutrición Deportiva y Rendimiento Físico</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Concepto de nutrición deportiva, factores de rendimiento, macronutrientes, micronutrientes e hidratación.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Exceso proteico, deshidratación, riesgos de suplementos, fatiga y sobreentrenamiento.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Carga de glucógeno, hidratación, ventana anabólica y técnicas de recuperación.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Tapering, reposición de líquidos, dosis de suplementos y protocolos de sueño.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            Object.values(audioFiles).forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'Los Nutrientes',
+                    title: 'Clasificación General',
+                    instruction: 'Define el concepto de nutrición deportiva l y menciona su objetivo primordial.',
+                    tutor: 'Enfócate en cómo se aplican los conocimientos alimentarios para optimizar al atleta.',
+                    explanation: 'La nutrición deportiva aplica principios nutricionales para la mejora del rendimiento atlético en el deportista.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['princip', 'mejor', 'rendimient', 'nutric', 'deportiv', 'aplic', 'nutricional', 'atletic', 'deportist', 'clasificac'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'Rendimiento Óptimo',
+                    title: 'Factores de Éxito',
+                    instruction: 'Identifica los tres pilares del entrenamiento que maximizan las funciones fisiológicas del deportista.',
+                    tutor: 'Estos factores integran el trabajo físico, mental y el funcionamiento interno del cuerpo.',
+                    explanation: 'El éxito depende de mejorar habilidades biomecánicas, aumentar el control psicológico y maximizar funciones fisiológicas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['biomecanic', 'psicologic', 'fisiologic', 'exit', 'depend', 'mejorar', 'habilidad', 'aumentar', 'control', 'maximizar'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Combustible Muscular',
+                    title: 'Los Macronutrientes',
+                    instruction: 'Selecciona los tres grupos de macronutrientes fundamentales para el aporte energético y estructural.',
+                    items: [
+                        { text: 'Hidratos de carbono', correct: true },
+                        { text: 'Proteínas', correct: true },
+                        { text: 'Grasas', correct: true },
+                        { text: 'Vitaminas', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Son los nutrientes requeridos en grandes cantidades para cubrir las demandas calóricas del ejercicio.',
+                    explanation: 'El deportista requiere un aporte equilibrado de hidratos de carbono, proteínas y grasas según su gasto energético.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Glucógeno',
+                    title: 'Función de los Carbohidratos',
+                    instruction: 'Explica el rol de los carbohidratos en la contracción muscular',
+                    tutor: 'Considera la forma en que este nutriente se almacena para ser usado por los músculos.',
+                    explanation: 'Los carbohidratos en forma de glucógeno constituyen el principal combustible para la contracción muscular.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['glucogen', 'principal', 'combustibl', 'carbohidrat', 'form', 'constituyen', 'contracc', 'muscular', 'fisiologi', 'rol'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Requerimientos Hídricos',
+                    title: 'Ratio Agua-Caloría',
+                    instruction: 'Completa la relación numérica entre la ingesta calórica y la necesidad de líquido.<br><br>Por cada caloría consumida se necesita ___ ml de agua, por lo que un atleta de 3000 calorías necesitará ___ ml.',
+                    blanks: ['1', '3000'],
+                    tutor: 'Recuerda la equivalencia directa para evitar la deshidratación.',
+                    explanation: 'Se requiere 1 ml de agua por cada caloría, sumando 3000 ml para un consumo de igual número calórico.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Construcción Tisular',
+                    title: 'El Papel de las Proteínas',
+                    instruction: 'Describe las funciones biológicas reservadas específicamente a las proteínas en el atleta.',
+                    tutor: 'Su función no es energética, sino más bien arquitectónica y de mantenimiento.',
+                    explanation: 'Las proteínas sirven para formar músculo, reparar tejidos y potenciar la función inmunológica.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['muscul', 'reparar', 'tejid', 'protein', 'sirven', 'formar', 'potenciar', 'funcion', 'inmunologic', 'construcc'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Ayudas Ergogénicas',
+                    title: 'Suplementos Pre-entrenamiento',
+                    instruction: 'Marca las sustancias recomendadas para consumir antes de iniciar la actividad física para optimizar el esfuerzo.',
+                    items: [
+                        { text: 'Creatina', correct: true },
+                        { text: 'Cafeína', correct: true },
+                        { text: 'L-Citrullina', correct: true },
+                        { text: 'Glutamina', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Estos compuestos buscan aumentar la energía disponible, la concentración o el aporte de oxígeno.',
+                    explanation: 'Suplementos como creatina, cafeína y l-citrullina optimizan el rendimiento al tomarse antes de entrenar.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Micronutrientes',
+                    title: 'Vitaminas y Minerales',
+                    instruction: 'Explica por qué se denomina a estos componentes como micronutrientes y cuál es su importancia.',
+                    tutor: 'Aunque se necesiten en dosis mínimas, su ausencia genera patologías.',
+                    explanation: 'Se llaman micronutrientes porque se requieren en menor cantidad en la dieta para prevenir enfermedades por deficiencia.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['menor', 'cantid', 'diet', 'llam', 'micronutrient', 'porque', 'requieren', 'prevenir', 'enfermedad', 'deficienci'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Lípidos',
+                    title: 'Grasas Saturadas e Insaturadas',
+                    instruction: 'Clasifica las afirmaciones sobre el origen y efecto de las grasas en el organismo.',
+                    items: [
+                        { text: 'Las grasas saturadas de origen animal están ligadas al colesterol.', color: 'green' },
+                        { text: 'Los aceites vegetales son fuentes de grasas insaturadas.', color: 'green' },
+                        { text: 'Las grasas deben eliminarse totalmente de la dieta del gimnasta.', color: 'red' },
+                        { text: 'Las grasas tienen un efecto ahorrador de glucosa en ejercicios aerobios.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Las grasas son buenas fuentes de energía y deben cubrir el 20-30% del valor calórico total.',
+                    explanation: 'Las grasas saturadas e insaturadas son energía necesaria y ahorran glucosa en el ejercicio aerobio.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Proceso de Entrenamiento',
+                    title: 'Importancia del Descanso',
+                    instruction: 'Argumenta por qué el descanso es un aspecto fundamental a menudo ignorado en el entrenamiento.',
+                    tutor: 'El enfoque suele estar solo en la intensidad, olvidando la fase de reparación.',
+                    explanation: 'El descanso permite la recuperación muscular tras la superación de límites físicos durante el entrenamiento intenso.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['recuperac', 'superac', 'limit', 'descans', 'permit', 'muscular', 'tras', 'fisic', 'durant', 'entrenamient'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'Mitos Nutricionales',
+                    title: 'Ingesta Proteica Excesiva',
+                    instruction: 'Analiza el error común entre fisicoculturistas respecto al consumo de proteínas por encima de sus necesidades.',
+                    tutor: 'El uso de un combustible caro desvía a la proteína de su función principal.',
+                    explanation: 'Usar proteínas como fuente de energía es un error que impediría que cumplan su función estructural.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['fuent', 'energi', 'impediri', 'usar', 'protein', 'es', 'un', 'error', 'que', 'cumplan', 'estructural'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'Fallo Metabólico',
+                    title: 'Desbalance de Fluidos',
+                    instruction: 'Explica las consecuencias orgánicas de una dieta con exceso de proteínas',
+                    tutor: 'El exceso de nitrógeno sobrecarga los órganos de filtración y excreción.',
+                    explanation: 'El exceso proteico causa pérdidas de calcio y daños en el hígado y los riñones.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['calci', 'dañ', 'higad', 'exces', 'proteic', 'caus', 'perdid', 'riñon', 'metabolic', 'desbalanc'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Riesgos del Exceso',
+                    title: 'Consecuencias Orgánicas',
+                    instruction: 'Selecciona los problemas físicos derivados de una ingesta proteica muy superior a la real.',
+                    items: [
+                        { text: 'Desbalances de fluidos', correct: true },
+                        { text: 'Pérdidas de Calcio', correct: true },
+                        { text: 'Daños en riñones', correct: true },
+                        { text: 'Mejora de la visión', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Revisa los efectos negativos mencionados en el cuadro de fisicoculturistas.',
+                    explanation: 'Una ingesta excesiva provoca desbalances de fluidos, pérdida de calcio y daños renales y hepáticos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Rendimiento Deficiente',
+                    title: 'Origen de la Fatiga Temprana',
+                    instruction: 'Identifica la causa nutricional principal que genera fatiga temprana en deportes aeróbicos.',
+                    tutor: 'El agotamiento de las reservas de energía muscular es la clave del problema.',
+                    explanation: 'Una dieta con menos carbohidratos de lo aconsejado es el origen de una fatiga temprana.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['carbohidrat', 'men', 'fatig', 'diet', 'con', 'aconsejad', 'es', 'origen', 'tempran', 'rendimient'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Emergencia Glucémica',
+                    title: 'Hipoglucemia y Ayuno',
+                    instruction: 'Completa la advertencia sobre el ayuno previo a la competición.<br><br>Los deportistas que siguen un ___ en las 6-12 horas previas tienen más posibilidades de desarrollar una ___.',
+                    blanks: ['ayuno', 'hipoglucemia'],
+                    tutor: 'La falta de hidratos antes de competir afecta los niveles plasmáticos de glucosa.',
+                    explanation: 'El ayuno prolongado antes de competir aumenta el riesgo de sufrir hipoglucemia durante la prueba.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Evaluación de Suplementos',
+                    title: 'Limitaciones y Seguridad',
+                    instruction: 'Analiza los dos requisitos que el deportista debe verificar antes de consumir cualquier suplemento.',
+                    tutor: 'No todos necesitan suplementos si su dieta es adecuada; la evidencia médica es vital.',
+                    explanation: 'Los suplementos solo se justifican si son necesarios y seguros, preferiblemente confirmados mediante una analítica.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['necesari', 'segur', 'analitic', 'suplement', 'sol', 'justifican', 'si', 'son', 'preferiblement', 'confirmad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Fatiga Persistente',
+                    title: 'Señales de Sobreentrenamiento',
+                    instruction: 'Identifica los síntomas que indican que el cuerpo no ha tenido tiempo suficiente de recuperarse.',
+                    items: [
+                        { text: 'Dolores musculares intensos', correct: true },
+                        { text: 'Disminución del rendimiento', correct: true },
+                        { text: 'Fatiga persistente', correct: true },
+                        { text: 'Aumento de energía', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El sobreentrenamiento ocurre cuando se ignoran las señales de alarma del organismo.',
+                    explanation: 'El sobreentrenamiento se manifiesta mediante fatiga persistente, dolores musculares y caída del rendimiento.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Trastornos Gastrointestinales',
+                    title: 'Alimentos a Evitar',
+                    instruction: 'Explica por qué se deben evitar grasas, fibras y proteínas justo antes del ejercicio.',
+                    tutor: 'Estos nutrientes pueden causar náuseas o diarrea si se consumen cerca de la actividad.',
+                    explanation: 'Estos alimentos tienen una digestión lenta y pueden causar trastornos como náuseas o diarrea.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['digest', 'lent', 'trastorn', 'estos', 'aliment', 'tienen', 'pued', 'causar', 'nause', 'diarre'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Estrés Celular',
+                    title: 'Radicales Libres',
+                    instruction: 'Evalúa las afirmaciones sobre el impacto del ejercicio intenso en la oxidación celular.',
+                    items: [
+                        { text: 'El exceso de producción de radicales libres conlleva estrés oxidativo.', color: 'green' },
+                        { text: 'El estrés oxidativo no altera la adaptación al esfuerzo.', color: 'red' },
+                        { text: 'Los antioxidantes ayudan a paliar los efectos de los radicales libres.', color: 'green' },
+                        { text: 'El consumo de oxígeno disminuye durante la práctica deportiva.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El ejercicio de alto nivel requiere protección extra contra el daño celular.',
+                    explanation: 'El estrés oxidativo por radicales libres requiere antioxidantes para proteger las células del deportista.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Recuperación Muscular',
+                    title: 'Riesgos de la Falta de Descanso',
+                    instruction: 'Analiza qué proceso biológico se impide si no hay un descanso adecuado tras el entrenamiento de fuerza.',
+                    tutor: 'El crecimiento del músculo ocurre durante la pausa, no durante el levantamiento.',
+                    explanation: 'Sin descanso se impide la reparación de microlesiones mediante la síntesis de proteínas musculares.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['reparac', 'microlesion', 'sintes', 'sin', 'descans', 'se', 'imped', 'mediant', 'protein', 'muscular'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'Preparación Pre-Competitiva',
+                    title: 'El Escenario del Tapering',
+                    instruction: 'Describe la conducta que debe seguir un triatleta siete días antes de su competencia para sobrecompensar glucógeno.',
+                    tutor: 'Se trata de una reducción progresiva del trabajo manteniendo la calidad del esfuerzo.',
+                    explanation: 'El atleta debe disminuir el volumen de entrenamiento progresivamente manteniendo una intensidad elevada.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['disminuir', 'volumen', 'intensidad', 'atlet', 'deb', 'entrenamient', 'progresivament', 'manteniend', 'elevad', 'tapering'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Hidratación en Acción',
+                    title: 'Durante la Competencia',
+                    instruction: 'Evalúa las decisiones de un corredor respecto a la ingesta de líquidos durante una carrera larga.',
+                    items: [
+                        { text: 'Se debe esperar a sentir sed para empezar a beber.', color: 'red' },
+                        { text: 'Hay que prevenir una pérdida de peso superior al 2% por sudoración.', color: 'green' },
+                        { text: 'Es necesario beber cantidades importantes de líquidos continuamente.', color: 'green' },
+                        { text: 'Los electrolitos no son necesarios si la actividad dura más de una hora.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La reposición de agua y sales es crítica para mantener el equilibrio de líquidos.',
+                    explanation: 'Se debe beber líquidos continuamente para evitar la deshidratación y reponer electrolitos perdidos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Protección Muscular',
+                    title: 'Decisión de Uso de BCAA',
+                    instruction: 'Ante un entrenamiento en ayunas, ¿cuál es el beneficio de tomar BCAA antes de la sesión?',
+                    tutor: 'Los aminoácidos de cadena ramificada actúan como un escudo en condiciones de baja energía.',
+                    explanation: 'Tomar bcaa antes sirve para proteger los músculos en entrenamientos en ayunas o dieta hipocalórica.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['proteger', 'muscul', 'hipocaloric', 'tomar', 'bcaa', 'antes', 'sirv', 'entrenamient', 'ayun', 'diet'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Desayuno Deportivo',
+                    title: 'Opciones Saludables Pre-sesión',
+                    instruction: 'Selecciona los alimentos recomendados para consumir en las mañanas antes de una sesión deportiva.',
+                    items: [
+                        { text: 'Plátano', correct: true },
+                        { text: 'Cereales integrales', correct: true },
+                        { text: 'Yogur natural', correct: true },
+                        { text: 'Carnes grasas', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Busca fuentes de energía de fácil asimilación y nutrientes esenciales.',
+                    explanation: 'El desayuno puede incluir plátano, cereales integrales y yogur natural para un aporte óptimo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Recuperación Estratégica',
+                    title: 'La Ventana Anabólica',
+                    instruction: 'Establece el tiempo ideal para consumir alimentos después del ejercicio para aprovechar la máxima resíntesis.',
+                    tutor: 'Hay un periodo crítico donde el cuerpo es más receptivo a los nutrientes para reparar daños.',
+                    explanation: 'Lo ideal es comer dentro de los 90 minutos posteriores, periodo conocido como ventana anabólica.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['ventan', 'anabolic', 'minut', 'lo', 'ideal', 'es', 'comer', 'dentr', '90', 'posterior'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Dieta Post-esfuerzo',
+                    title: 'Selección de Alimentos',
+                    instruction: 'Evalúa las opciones de comida para un deportista que acaba de terminar un entrenamiento de alta exigencia.',
+                    items: [
+                        { text: 'La comida debe ser alta en carbohidratos como arroz o pastas.', color: 'green' },
+                        { text: 'Se deben evitar las proteínas para no cargar el riñón.', color: 'red' },
+                        { text: 'El pollo y las legumbres ayudan a reconstruir los músculos.', color: 'green' },
+                        { text: 'Solo se permiten líquidos en las 4 horas posteriores.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La combinación de energía y construcción es la clave de la recuperación exitosa.',
+                    explanation: 'Consumir arroz y pollo ayuda a reponer glucógeno y reconstruir los músculos fatigados.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Fallo de Rendimiento',
+                    title: 'Hipoglucemia en Resistencia',
+                    instruction: 'En un ejercicio de más de 90 minutos, ¿qué sucede si el deportista no consume carbohidratos?',
+                    tutor: 'El músculo se queda sin su combustible principal y los niveles de azúcar caen.',
+                    explanation: 'Se produce el agotamiento del glucógeno muscular provocando hipoglucemia y una fuerte fatiga.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['agotamient', 'glucogen', 'fatig', 'se', 'produc', 'muscular', 'provocand', 'hipoglucemi', 'fuert', 'rendimient'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Mejora del Dolor',
+                    title: 'Técnicas de Recuperación',
+                    instruction: 'Selecciona las técnicas recomendadas para acelerar el proceso de recuperación y aliviar el dolor muscular.',
+                    items: [
+                        { text: 'Masajes', correct: true },
+                        { text: 'Baños de contraste', correct: true },
+                        { text: 'Rodillos de espuma', correct: true },
+                        { text: 'Ingesta de alcohol', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Son métodos físicos que ayudan a liberar la tensión y mejorar la circulación.',
+                    explanation: 'Los masajes, baños de contraste y rodillos de espuma aceleran la recuperación del dolor muscular.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Tipos de Pausa',
+                    title: 'Descanso Activo vs Completo',
+                    instruction: 'Explica cuándo se debe optar por un descanso completo en lugar de uno activo.',
+                    tutor: 'El descanso total se reserva para los momentos de mayor desgaste físico.',
+                    explanation: 'El descanso completo se elige tras un ejercicio intenso para permitir al cuerpo recuperarse completamente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['intens', 'recuperars', 'completament', 'descans', 'complet', 'se', 'elig', 'tras', 'ejercicio', 'permitir'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Protección Inmune',
+                    title: 'Toma de Antioxidantes',
+                    instruction: 'Evalúa el protocolo de administración de antioxidantes respecto a las horas de entrenamiento.',
+                    items: [
+                        { text: 'Se debe separar su ingesta de las horas de entrenamiento.', color: 'green' },
+                        { text: 'Si se entrena por la mañana, tomarlos por la tarde es lo ideal.', color: 'green' },
+                        { text: 'Deben tomarse 15 minutos antes de empezar a correr.', color: 'red' },
+                        { text: 'Fortalecen el sistema inmunológico del deportista.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El momento de la toma es crucial para no interferir con las adaptaciones inmediatas del ejercicio.',
+                    explanation: 'Es aconsejable separar la toma de los antioxidantes del entrenamiento para fortalecer el sistema inmunológico.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'Sobrecompensación',
+                    title: 'Pasos del Tapering',
+                    instruction: 'Identifica las acciones correctas para realizar un tapering nutricional exitoso en la semana previa.',
+                    items: [
+                        { text: 'Dieta baja en CHO (días -7 al -4)', correct: true },
+                        { text: 'Dieta rica en CHO complejos (últimos 3 días)', correct: true },
+                        { text: 'Mantener intensidad elevada', correct: true },
+                        { text: 'Aumentar el volumen de entreno', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El objetivo es vaciar y luego llenar al máximo los depósitos de energía.',
+                    explanation: 'El tapering requiere una dieta baja en carbohidratos inicial y luego una rica para sobrecompensar.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Rehidratación Post-esfuerzo',
+                    title: 'Protocolo de Ingesta',
+                    instruction: 'Detalla la cantidad de agua y glucosa recomendada para beber inmediatamente después del ejercicio.',
+                    tutor: 'Se debe disolver una cantidad específica de energía en el líquido de reposición.',
+                    explanation: 'Se debe beber de 1,5 a 2 litros con 50-70 gramos de glucosa por cada litro.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['1,5', '2', 'litr', 'gram', 'deb', 'beber', '50-70', 'glucosa', 'cad', 'rehidratac'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Soporte Inmune',
+                    title: 'Dosis de L-Arginina',
+                    instruction: 'Completa la recomendación de ingesta para este aminoácido dilatador.<br><br>Se recomienda tomar ___ g de L-Arginina en los días de entrenamiento, o a diario si se entrena más de ___ veces por semana.',
+                    blanks: ['3', 'tres'],
+                    tutor: 'Este suplemento mejora el aporte de nutrientes a los músculos.',
+                    explanation: 'Tomar 3 g de arginina mejora el flujo sanguíneo, especialmente si se entrena más de tres veces.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Suplementación Básica',
+                    title: 'Administración de Creatina',
+                    instruction: 'Evalúa las normas prácticas para el uso de creatina.',
+                    items: [
+                        { text: 'Debe tomarse a diario siempre a la misma hora.', color: 'green' },
+                        { text: 'Se recomienda tomarla por un máximo de 30 días.', color: 'green' },
+                        { text: 'Es obligatorio tomarla solo 10 minutos antes del entreno.', color: 'red' },
+                        { text: 'Aumenta significativamente el rendimiento y la recuperación.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'No hay cambios sustanciales entre tomarla antes o después, lo importante es la constancia diaria.',
+                    explanation: 'La creatina se toma a diario por 30 días para aumentar el rendimiento y recuperación.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Reparación Celular',
+                    title: 'Ingesta de Glutamina',
+                    instruction: 'Describe la dosis diaria y la temperatura de consumo ideal para la glutamina.',
+                    tutor: 'El calor puede disminuir la efectividad de este aminoácido reparador.',
+                    explanation: 'Se recomiendan 20 g al día tomados en frío para reparar tejidos de forma óptima.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['20', 'gram', 'fri', 'reparar', 'se', 'recomiendan', 'dia', 'tomad', 'tejid', 'form'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Reposición de Glucógeno',
+                    title: 'Comida Post-esfuerzo Inmediata',
+                    instruction: 'Selecciona los alimentos que optimizan la resíntesis de energía en las horas posteriores al ejercicio.',
+                    items: [
+                        { text: 'Ensalada con arroz', correct: true },
+                        { text: 'Yogur de frutas', correct: true },
+                        { text: 'Banana', correct: true },
+                        { text: 'Frituras de carne', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Prioriza combinaciones que aporten carbohidratos de asimilación rápida e intermedia.',
+                    explanation: 'La ensalada con arroz, el yogur y la banana reponen las reservas de glucógeno post-ejercicio.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Estimulación Central',
+                    title: 'Protocolo de Cafeína',
+                    instruction: 'Indica el tiempo de antelación recomendado para tomar cafeína antes del ejercicio.',
+                    tutor: 'Sus efectos sobre la concentración y velocidad de respuesta requieren un tiempo de absorción.',
+                    explanation: 'El momento óptimo es una hora antes, aprovechando sus efectos estimulantes para mejorar el rendimiento.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['hor', 'estimulant', 'rendimient', 'moment', 'optim', 'es', 'un', 'antes', 'aprovechand', 'efect'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Optimización del Esfuerzo',
+                    title: 'Uso de L-Citrullina',
+                    instruction: 'Evalúa el protocolo de dosificación de la citrulina para mejorar la toma de oxígeno.',
+                    items: [
+                        { text: 'La dosis recomendada varía entre los 5 y los 10 g.', color: 'green' },
+                        { text: 'Se puede dividir en dos tomas: mañana y antes de entrenar.', color: 'green' },
+                        { text: 'Debe tomarse exactamente 3 horas después del ejercicio.', color: 'red' },
+                        { text: 'Se recomienda 45 minutos antes del inicio de la actividad.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Este aminoácido ayuda a optimizar el esfuerzo si se administra previo al inicio.',
+                    explanation: 'La citrulina en dosis de 5-10 g optimiza el esfuerzo si se toma antes de entrenar.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Frecuencia Alimentaria',
+                    title: 'Planificación de Comidas',
+                    instruction: 'Explica cómo debe organizar su alimentación diaria un deportista con altos requerimientos calóricos.',
+                    tutor: 'No basta con las ingestas tradicionales; se requieren apoyos extras según el horario.',
+                    explanation: 'Debe realizar las cuatro comidas principales y una o más colaciones según su entrenamiento.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['cuatr', 'comid', 'colacion', 'deb', 'realizar', 'principal', 'un', 'mas', 'segun', 'entrenamient'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Higiene del Sueño',
+                    title: 'Acciones para un Descanso Efectivo',
+                    instruction: 'Selecciona las acciones prácticas para maximizar la recuperación nocturna del deportista.',
+                    items: [
+                        { text: 'Desconectar antes de acostarse', correct: true },
+                        { text: 'Mantenerse hidratado', correct: true },
+                        { text: 'Practicar técnicas de relajación', correct: true },
+                        { text: 'Entrenar duro a medianoche', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El descanso no es solo dormir; requiere una preparación física y mental previa.',
+                    explanation: 'Desconectar, mantenerse hidratado y usar técnicas de relajación aseguran un descanso efectivo para el atleta.'
+                }
+            ]
+        };
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque de repaso.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                trafficAns = {};
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                let usedAnswers = [];
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisa tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>Sigamos adelante para aprender juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
