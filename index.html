@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - MOD Nutrición Deportiva y Rendimiento Físico</title>
+    <title>Espacio de Repaso - MOD NUTRICIÓN DEPORTIVA Y RENDIMIENTO FÍSICO</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -383,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo: Nutrición Deportiva y Rendimiento Físico</div>
+            <div class="module-tag">Módulo: NUTRICIÓN DEPORTIVA Y RENDIMIENTO FÍSICO</div>
         </header>
 
         <div id="selectionScreen">
@@ -399,25 +399,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Concepto de nutrición deportiva, factores de rendimiento, macronutrientes, micronutrientes e hidratación.</div>
+                    <div class="block-desc">objetivos de la nutrición deportiva, requerimientos de macronutrientes, hidratación y tasa de sudoración, suplementación pre-entrenamiento con creatina y cafeína, reposición de electrolitos.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Exceso proteico, deshidratación, riesgos de suplementos, fatiga y sobreentrenamiento.</div>
+                    <div class="block-desc">errores por dietas monótonas en atletas, falacias sobre suplementación proteica extrema, mitos de los BCAA y L-arginina aislados, megadosis de antioxidantes y consecuencias del sobreentrenamiento.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Carga de glucógeno, hidratación, ventana anabólica y técnicas de recuperación.</div>
+                    <div class="block-desc">supercompensación de glucógeno en maratón, hidratación en carrera de montaña, manejo de atleta con fatiga, suplementación en esfuerzos explosivos y descanso activo post-competencia.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Tapering, reposición de líquidos, dosis de suplementos y protocolos de sueño.</div>
+                    <div class="block-desc">protocolo de pesaje pre/post entrenamiento, confección de planilla de hidratación, dosificación de creatina y cafeína, estructuración de la ventana anabólica y plan semanal de descanso.</div>
                 </div>
             </div>
         </div>
@@ -522,131 +522,137 @@
             sintesis: [
                 {
                     type: 'text',
-                    badge: 'Los Nutrientes',
-                    title: 'Clasificación General',
-                    instruction: 'Define el concepto de nutrición deportiva l y menciona su objetivo primordial.',
-                    tutor: 'Enfócate en cómo se aplican los conocimientos alimentarios para optimizar al atleta.',
-                    explanation: 'La nutrición deportiva aplica principios nutricionales para la mejora del rendimiento atlético en el deportista.',
+                    badge: "Principios de nutrición",
+                    title: "Definición y metas de la nutrición deportiva",
+                    instruction: "Define el campo de estudio de la nutrición deportiva y sus objetivos sobre el rendimiento físico del atleta.",
+                    tutor: "Considera la aplicación de principios alimentarios para cubrir la demanda energética del entrenamiento.",
+                    explanation: "Profundizar el estudio nutricional optimiza el rendimiento adaptado a las necesidades individuales.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['princip', 'mejor', 'rendimient', 'nutric', 'deportiv', 'aplic', 'nutricional', 'atletic', 'deportist', 'clasificac'];
+                        const roots = ["estudi", "rendim", "necesi", "profun", "nutric", "optimi", "adapta", "indivi", "define", "campo"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'text',
-                    badge: 'Rendimiento Óptimo',
-                    title: 'Factores de Éxito',
-                    instruction: 'Identifica los tres pilares del entrenamiento que maximizan las funciones fisiológicas del deportista.',
-                    tutor: 'Estos factores integran el trabajo físico, mental y el funcionamiento interno del cuerpo.',
-                    explanation: 'El éxito depende de mejorar habilidades biomecánicas, aumentar el control psicológico y maximizar funciones fisiológicas.',
+                    badge: "Distribución de macronutrientes",
+                    title: "Aporte porcentual de carbohidratos, proteínas y grasas",
+                    instruction: "Clasifica los rangos calóricos recomendados de hidratos de carbono, proteínas y lípidos en deportistas.",
+                    tutor: "Analiza que entre 50-60% proviene de glúcidos, 20-30% de lípidos y la proteína se ajusta al peso.",
+                    explanation: "Balancear carbohidratos, proteínas y grasas mantiene el estado de salud y energía.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['biomecanic', 'psicologic', 'fisiologic', 'exit', 'depend', 'mejorar', 'habilidad', 'aumentar', 'control', 'maximizar'];
+                        const roots = ["carboh", "protei", "grasas", "balanc", "mantie", "estado", "salud", "energi", "clasif", "rangos"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Combustible Muscular',
-                    title: 'Los Macronutrientes',
-                    instruction: 'Selecciona los tres grupos de macronutrientes fundamentales para el aporte energético y estructural.',
+                    badge: "Requerimiento proteico",
+                    title: "Ingesta según la modalidad deportiva",
+                    instruction: "Selecciona los tres rangos de consumo proteico por kilogramo de peso según las exigencias del entrenamiento.",
                     items: [
-                        { text: 'Hidratos de carbono', correct: true },
-                        { text: 'Proteínas', correct: true },
-                        { text: 'Grasas', correct: true },
-                        { text: 'Vitaminas', correct: false }
+                        { text: "Ingesta general de 1", correct: true },
+                        { text: "4 a 2", correct: true },
+                        { text: "0 g/kg/día para la mayoría de adultos sanos que entrenan", correct: true },
+                        { text: "Consumo de 1", correct: true },
+                        { text: "2 a 1", correct: true },
+                        { text: "7 g/kg/día para actividades intermitentes con potencia", correct: true },
+                        { text: "Aporte de hasta 2", correct: true },
+                        { text: "5 g/kg/día en deportes de fuerza o lucha competitiva", correct: true },
+                        { text: "Recomendación estricta de 6", correct: false },
+                        { text: "0 g/kg/día para todos los atletas sedentarios", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Son los nutrientes requeridos en grandes cantidades para cubrir las demandas calóricas del ejercicio.',
-                    explanation: 'El deportista requiere un aporte equilibrado de hidratos de carbono, proteínas y grasas según su gasto energético.'
+                    tutor: "Agrupa los rangos generales de adultos activos, intermitentes y de máxima fuerza.",
+                    explanation: "Asegurar la ingesta de 1,4 a 2,0, 1,2 a 1,7 y hasta 2,5 g/kg repara tejidos."
                 },
                 {
                     type: 'text',
-                    badge: 'Glucógeno',
-                    title: 'Función de los Carbohidratos',
-                    instruction: 'Explica el rol de los carbohidratos en la contracción muscular',
-                    tutor: 'Considera la forma en que este nutriente se almacena para ser usado por los músculos.',
-                    explanation: 'Los carbohidratos en forma de glucógeno constituyen el principal combustible para la contracción muscular.',
+                    badge: "Ayudas ergogénicas",
+                    title: "Mecanismo y dosificación de la creatina",
+                    instruction: "Detalla la función del fosfágeno muscular y la dosis diaria constante de creatina monohidratada.",
+                    tutor: "Observa que la suplementación de 3 a 5 gramos diarios regenera el ATP en esfuerzos explosivos.",
+                    explanation: "Ingerir creatina aumenta la fosfocreatina mediante una toma constante diaria.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['glucogen', 'principal', 'combustibl', 'carbohidrat', 'form', 'constituyen', 'contracc', 'muscular', 'fisiologi', 'rol'];
+                        const roots = ["creati", "fosfoc", "consta", "ingeri", "aument", "median", "toma", "diaria", "detall", "funcio"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'blanks',
                     anyOrder: false,
-                    badge: 'Requerimientos Hídricos',
-                    title: 'Ratio Agua-Caloría',
-                    instruction: 'Completa la relación numérica entre la ingesta calórica y la necesidad de líquido.<br><br>Por cada caloría consumida se necesita ___ ml de agua, por lo que un atleta de 3000 calorías necesitará ___ ml.',
-                    blanks: ['1', '3000'],
-                    tutor: 'Recuerda la equivalencia directa para evitar la deshidratación.',
-                    explanation: 'Se requiere 1 ml de agua por cada caloría, sumando 3000 ml para un consumo de igual número calórico.'
+                    badge: "Estimulantes centrales",
+                    title: "Uso de cafeína antes del ejercicio",
+                    instruction: "Completar la frase<br><br>La ingesta de cafeína o guaraná realizada una hora antes del entrenamiento actúa sobre el sistema nervioso _______, mejorando la concentración y la _________ de respuesta durante el ________ físico.",
+                    blanks: ["central", "velocidad", "esfuerzo"],
+                    tutor: "Recuerda el sistema orgánico estimulado, la agilidad de respuesta y la práctica realizada.",
+                    explanation: "Estimular el sistema central eleva la velocidad de reacción en el esfuerzo."
                 },
                 {
                     type: 'text',
-                    badge: 'Construcción Tisular',
-                    title: 'El Papel de las Proteínas',
-                    instruction: 'Describe las funciones biológicas reservadas específicamente a las proteínas en el atleta.',
-                    tutor: 'Su función no es energética, sino más bien arquitectónica y de mantenimiento.',
-                    explanation: 'Las proteínas sirven para formar músculo, reparar tejidos y potenciar la función inmunológica.',
+                    badge: "Vasodilatación muscular",
+                    title: "Rol de la L-citrulina en el esfuerzo",
+                    instruction: "Caracteriza el efecto de la L-citrulina consumida de 30 a 45 minutos antes de la sesión.",
+                    tutor: "Evalúa la mejora en la captación de oxígeno por parte de los tejidos durante el entrenamiento.",
+                    explanation: "La L-citrulina favorece la captación de oxígeno optimizando el transporte vascular.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['muscul', 'reparar', 'tejid', 'protein', 'sirven', 'formar', 'potenciar', 'funcion', 'inmunologic', 'construcc'];
+                        const roots = ["citrul", "oxigen", "transp", "favore", "captac", "optimi", "vascul", "caract", "efecto", "consum"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Ayudas Ergogénicas',
-                    title: 'Suplementos Pre-entrenamiento',
-                    instruction: 'Marca las sustancias recomendadas para consumir antes de iniciar la actividad física para optimizar el esfuerzo.',
+                    badge: "Minerales esenciales",
+                    title: "Electrolitos perdidos en la sudoración",
+                    instruction: "Identifica los tres minerales clave que componen las bebidas hidratantes para sesiones de más de una hora.",
                     items: [
-                        { text: 'Creatina', correct: true },
-                        { text: 'Cafeína', correct: true },
-                        { text: 'L-Citrullina', correct: true },
-                        { text: 'Glutamina', correct: false }
+                        { text: "Sodio como principal catión regulador del volumen hídrico", correct: true },
+                        { text: "Potasio para el equilibrio intracelular y función muscular", correct: true },
+                        { text: "Magnesio y calcio que intervienen en la transmisión nerviosa", correct: true },
+                        { text: "Mercurio pesado para acelerar la conducción eléctrica cardíaca", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Estos compuestos buscan aumentar la energía disponible, la concentración o el aporte de oxígeno.',
-                    explanation: 'Suplementos como creatina, cafeína y l-citrullina optimizan el rendimiento al tomarse antes de entrenar.'
+                    tutor: "Busca el sodio regulador, el potasio celular y el magnesio o calcio de contracción.",
+                    explanation: "Reponer sodio, potasio y magnesio evita la deshidratación e hiponatremia."
                 },
                 {
                     type: 'text',
-                    badge: 'Micronutrientes',
-                    title: 'Vitaminas y Minerales',
-                    instruction: 'Explica por qué se denomina a estos componentes como micronutrientes y cuál es su importancia.',
-                    tutor: 'Aunque se necesiten en dosis mínimas, su ausencia genera patologías.',
-                    explanation: 'Se llaman micronutrientes porque se requieren en menor cantidad en la dieta para prevenir enfermedades por deficiencia.',
+                    badge: "Estimación de pérdidas",
+                    title: "Fórmula para calcular la pérdida de sudor",
+                    instruction: "Expone el cálculo matemático del volumen de sudor combinando peso previo, posterior, líquidos e incontinencia.",
+                    tutor: "Resta el peso posterior del previo y suma la bebida consumida menos la orina eliminada.",
+                    explanation: "Calcular la pérdida de sudor mediante el pesaje compara el déficit hídrico.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['menor', 'cantid', 'diet', 'llam', 'micronutrient', 'porque', 'requieren', 'prevenir', 'enfermedad', 'deficienci'];
+                        const roots = ["perdid", "sudor", "pesaje", "calcul", "median", "compar", "defici", "hidric", "expone", "matema"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'traffic',
-                    badge: 'Lípidos',
-                    title: 'Grasas Saturadas e Insaturadas',
-                    instruction: 'Clasifica las afirmaciones sobre el origen y efecto de las grasas en el organismo.',
+                    badge: "Calidad lipídica",
+                    title: "Grasas saturadas e insaturadas en la dieta",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'Las grasas saturadas de origen animal están ligadas al colesterol.', color: 'green' },
-                        { text: 'Los aceites vegetales son fuentes de grasas insaturadas.', color: 'green' },
-                        { text: 'Las grasas deben eliminarse totalmente de la dieta del gimnasta.', color: 'red' },
-                        { text: 'Las grasas tienen un efecto ahorrador de glucosa en ejercicios aerobios.', color: 'green' }
+                        { text: "Las grasas insaturadas de aceites vegetales aportan energía y ahorran glucógeno en ejercicio aeróbico", color: "green" },
+                        { text: "Todas las grasas son nocivas y deben eliminarse por completo de la dieta del deportista", color: "red" },
+                        { text: "Las grasas saturadas de origen animal deben consumirse de manera moderada", color: "green" },
+                        { text: "Las grasas aceleran el vaciado gástrico siendo ideales inmediatamente antes de competir", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Las grasas son buenas fuentes de energía y deben cubrir el 20-30% del valor calórico total.',
-                    explanation: 'Las grasas saturadas e insaturadas son energía necesaria y ahorran glucosa en el ejercicio aerobio.'
+                    tutor: "Repasa la función energética de los lípidos y los riesgos de las grasas saturadas.",
+                    explanation: "Incluir grasas insaturadas ahorra glucógeno mientras modera las saturadas."
                 },
                 {
                     type: 'text',
-                    badge: 'Proceso de Entrenamiento',
-                    title: 'Importancia del Descanso',
-                    instruction: 'Argumenta por qué el descanso es un aspecto fundamental a menudo ignorado en el entrenamiento.',
-                    tutor: 'El enfoque suele estar solo en la intensidad, olvidando la fase de reparación.',
-                    explanation: 'El descanso permite la recuperación muscular tras la superación de límites físicos durante el entrenamiento intenso.',
+                    badge: "Reposición de glucógeno",
+                    title: "La ventana anabólica y consumo de carbohidratos",
+                    instruction: "Sintetiza la importancia de consumir hidratos de carbono dentro de los 90 minutos posteriores al esfuerzo.",
+                    tutor: "Aborda la mayor sensibilidad a la insulina y la velocidad de recarga en el tejido muscular.",
+                    explanation: "La resíntesis de glucógeno en la ventana anabólica exige aportar carbohidratos inmediatos.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['recuperac', 'superac', 'limit', 'descans', 'permit', 'muscular', 'tras', 'fisic', 'durant', 'entrenamient'];
+                        const roots = ["resint", "anabol", "carboh", "glucog", "ventan", "exige", "aporta", "inmedi", "sintet", "import"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 }
@@ -654,131 +660,132 @@
             analisis: [
                 {
                     type: 'text',
-                    badge: 'Mitos Nutricionales',
-                    title: 'Ingesta Proteica Excesiva',
-                    instruction: 'Analiza el error común entre fisicoculturistas respecto al consumo de proteínas por encima de sus necesidades.',
-                    tutor: 'El uso de un combustible caro desvía a la proteína de su función principal.',
-                    explanation: 'Usar proteínas como fuente de energía es un error que impediría que cumplan su función estructural.',
+                    badge: "Mitos poblacionales",
+                    title: "El error de imitar la dieta de la población general",
+                    instruction: "Examina las falencias metodológicas de atletas que consumen la misma distribución calórica que un sedentario.",
+                    tutor: "Reflexiona sobre cómo un entrenamiento exigente malogrado por mala nutrición deriva en fatiga.",
+                    explanation: "Seguir una dieta desbalanceada típica del sedentario ignora los requerimientos del atleta.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['fuent', 'energi', 'impediri', 'usar', 'protein', 'es', 'un', 'error', 'que', 'cumplan', 'estructural'];
+                        const roots = ["desbal", "sedent", "requer", "seguir", "dieta", "tipica", "ignora", "atleta", "examin", "falenc"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'text',
-                    badge: 'Fallo Metabólico',
-                    title: 'Desbalance de Fluidos',
-                    instruction: 'Explica las consecuencias orgánicas de una dieta con exceso de proteínas',
-                    tutor: 'El exceso de nitrógeno sobrecarga los órganos de filtración y excreción.',
-                    explanation: 'El exceso proteico causa pérdidas de calcio y daños en el hígado y los riñones.',
+                    badge: "Exceso proteico",
+                    title: "Ingestas desmedidas en fisicoculturismo",
+                    instruction: "Evalúa los datos sobre fisicoculturistas que consumen más del 86% de exceso en proteínas sin beneficio.",
+                    tutor: "Analiza por qué ingerir más proteína de la recomendada no genera mayor ganancia muscular ni fuerza.",
+                    explanation: "Incurrir en exceso proteico recarga la función renal sin multiplicar la masa.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['calci', 'dañ', 'higad', 'exces', 'proteic', 'caus', 'perdid', 'riñon', 'metabolic', 'desbalanc'];
+                        const roots = ["exceso", "renal", "masa", "incurr", "protei", "recarg", "funcio", "multip", "evalua", "datos"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Riesgos del Exceso',
-                    title: 'Consecuencias Orgánicas',
-                    instruction: 'Selecciona los problemas físicos derivados de una ingesta proteica muy superior a la real.',
+                    badge: "Evidencia en suplementos",
+                    title: "Falta de eficacia en BCAA y L-arginina aislados",
+                    instruction: "Distingue las tres conclusiones científicas sobre el uso rutinario de aminoácidos aislados sin dieta completa.",
                     items: [
-                        { text: 'Desbalances de fluidos', correct: true },
-                        { text: 'Pérdidas de Calcio', correct: true },
-                        { text: 'Daños en riñones', correct: true },
-                        { text: 'Mejora de la visión', correct: false }
+                        { text: "Insuficiencia de evidencia para recomendar BCAA aislados en la prevención de pérdida muscular", correct: true },
+                        { text: "Ausencia de datos consistentes de que la L-arginina mejore significativamente la fuerza o recuperación", correct: true },
+                        { text: "Importancia de cubrir los nueve aminoácidos esenciales mediante la alimentación general", correct: true },
+                        { text: "Certeza absoluta de que la glutamina aislada triplica la hipertrofia sin entrenamiento", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Revisa los efectos negativos mencionados en el cuadro de fisicoculturistas.',
-                    explanation: 'Una ingesta excesiva provoca desbalances de fluidos, pérdida de calcio y daños renales y hepáticos.'
+                    tutor: "Busca las limitaciones de BCAA, la falta de evidencia en L-arginina y el valor de proteínas completas.",
+                    explanation: "Cuestionar BCAA, descartar L-arginina aislada y priorizar los esenciales ahorra costos."
                 },
                 {
                     type: 'text',
-                    badge: 'Rendimiento Deficiente',
-                    title: 'Origen de la Fatiga Temprana',
-                    instruction: 'Identifica la causa nutricional principal que genera fatiga temprana en deportes aeróbicos.',
-                    tutor: 'El agotamiento de las reservas de energía muscular es la clave del problema.',
-                    explanation: 'Una dieta con menos carbohidratos de lo aconsejado es el origen de una fatiga temprana.',
+                    badge: "Interferencia adaptativa",
+                    title: "Riesgos de megadosis de vitaminas C y E",
+                    instruction: "Cuestiona el uso de altas dosis de suplementos antioxidantes durante el período de entrenamiento.",
+                    tutor: "Observa cómo la anulación de especies reactivas de oxígeno bloquea las señales celulares de adaptación.",
+                    explanation: "Consumir megadosis de antioxidantes bloquea especies reactivas y frena adaptaciones.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['carbohidrat', 'men', 'fatig', 'diet', 'con', 'aconsejad', 'es', 'origen', 'tempran', 'rendimient'];
+                        const roots = ["antiox", "reacti", "adapta", "consum", "megado", "bloque", "especi", "frena", "cuesti", "altas"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'blanks',
                     anyOrder: false,
-                    badge: 'Emergencia Glucémica',
-                    title: 'Hipoglucemia y Ayuno',
-                    instruction: 'Completa la advertencia sobre el ayuno previo a la competición.<br><br>Los deportistas que siguen un ___ en las 6-12 horas previas tienen más posibilidades de desarrollar una ___.',
-                    blanks: ['ayuno', 'hipoglucemia'],
-                    tutor: 'La falta de hidratos antes de competir afecta los niveles plasmáticos de glucosa.',
-                    explanation: 'El ayuno prolongado antes de competir aumenta el riesgo de sufrir hipoglucemia durante la prueba.'
+                    badge: "Trastornos digestivos",
+                    title: "Comidas ricas en grasas o fibra antes de competir",
+                    instruction: "Completar la frase<br><br>Consumir alimentos grasos o con exceso de fibra en la hora previa al ejercicio retrasa el vaciado ________, aumenta el peristaltismo e induce molestias como náuseas y ______________ en plena competencia.",
+                    blanks: ["gástrico", "diarrea severa"],
+                    tutor: "Recuerda el enlentecimiento estomacal, la aceleración intestinal y la complicación clínica.",
+                    explanation: "Cuidar el vaciado gástrico previene episodios de diarrea y molestias de intensidad severa."
                 },
                 {
                     type: 'text',
-                    badge: 'Evaluación de Suplementos',
-                    title: 'Limitaciones y Seguridad',
-                    instruction: 'Analiza los dos requisitos que el deportista debe verificar antes de consumir cualquier suplemento.',
-                    tutor: 'No todos necesitan suplementos si su dieta es adecuada; la evidencia médica es vital.',
-                    explanation: 'Los suplementos solo se justifican si son necesarios y seguros, preferiblemente confirmados mediante una analítica.',
+                    badge: "Desatención del descanso",
+                    title: "Fisiopatología del sobreentrenamiento",
+                    instruction: "Señala los riesgos articulares, musculares y hormonales de omitir el descanso adecuado.",
+                    tutor: "Contempla el fallo en la reparación de microlesiones musculares cuando no hay tiempo de recuperación.",
+                    explanation: "Caer en sobreentrenamiento acumula microlesiones e induce fatiga crónica persistente.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['necesari', 'segur', 'analitic', 'suplement', 'sol', 'justifican', 'si', 'son', 'preferiblement', 'confirmad'];
+                        const roots = ["sobree", "microl", "fatiga", "caer", "acumul", "induce", "cronic", "persis", "senala", "riesgo"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Fatiga Persistente',
-                    title: 'Señales de Sobreentrenamiento',
-                    instruction: 'Identifica los síntomas que indican que el cuerpo no ha tenido tiempo suficiente de recuperarse.',
+                    badge: "Errores en hidratación",
+                    title: "Deshidratación y restricción hídrica involuntaria",
+                    instruction: "Reconoce las tres consecuencias negativas de perder más del 2% del peso corporal por sudoración.",
                     items: [
-                        { text: 'Dolores musculares intensos', correct: true },
-                        { text: 'Disminución del rendimiento', correct: true },
-                        { text: 'Fatiga persistente', correct: true },
-                        { text: 'Aumento de energía', correct: false }
+                        { text: "Caída drástica del rendimiento físico y de la eficiencia biomecánica del atleta", correct: true },
+                        { text: "Reducción del flujo sanguíneo muscular y elevación excesiva de la temperatura central", correct: true },
+                        { text: "Aparición temprana de calambres", correct: true },
+                        { text: "mareos y fallo en el control psicológico", correct: true },
+                        { text: "Incremento del volumen plasmático y aceleración de la velocidad de respuesta", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'El sobreentrenamiento ocurre cuando se ignoran las señales de alarma del organismo.',
-                    explanation: 'El sobreentrenamiento se manifiesta mediante fatiga persistente, dolores musculares y caída del rendimiento.'
+                    tutor: "Identifica el deterioro biomecánico, la elevación de temperatura central y los calambres.",
+                    explanation: "Perder peso por sudoración arruina el rendimiento y eleva la temperatura corporal."
                 },
                 {
                     type: 'text',
-                    badge: 'Trastornos Gastrointestinales',
-                    title: 'Alimentos a Evitar',
-                    instruction: 'Explica por qué se deben evitar grasas, fibras y proteínas justo antes del ejercicio.',
-                    tutor: 'Estos nutrientes pueden causar náuseas o diarrea si se consumen cerca de la actividad.',
-                    explanation: 'Estos alimentos tienen una digestión lenta y pueden causar trastornos como náuseas o diarrea.',
+                    badge: "Ayuno precompetitivo",
+                    title: "Riesgos de competir sin ingerir carbohidratos",
+                    instruction: "Analiza el peligro de realizar ayunos de 6 a 12 horas antes de pruebas de resistencia aeróbica.",
+                    tutor: "Aborda cómo el agotamiento de la reserva de glucógeno del hígado provoca un bajón de azúcar en sangre.",
+                    explanation: "Someterse a ayuno vacía el glucógeno hepático desencadenando hipoglucemia.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['digest', 'lent', 'trastorn', 'estos', 'aliment', 'tienen', 'pued', 'causar', 'nause', 'diarre'];
+                        const roots = ["ayuno", "hepati", "hipogl", "somete", "vacia", "glucog", "desenc", "analiz", "peligr", "realiz"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'traffic',
-                    badge: 'Estrés Celular',
-                    title: 'Radicales Libres',
-                    instruction: 'Evalúa las afirmaciones sobre el impacto del ejercicio intenso en la oxidación celular.',
+                    badge: "Mitos de la glutamina",
+                    title: "Evidencia sobre masa muscular e inmunidad",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'El exceso de producción de radicales libres conlleva estrés oxidativo.', color: 'green' },
-                        { text: 'El estrés oxidativo no altera la adaptación al esfuerzo.', color: 'red' },
-                        { text: 'Los antioxidantes ayudan a paliar los efectos de los radicales libres.', color: 'green' },
-                        { text: 'El consumo de oxígeno disminuye durante la práctica deportiva.', color: 'red' }
+                        { text: "La glutamina interviene en la integridad intestinal pero no ha demostrado aumentar la masa muscular", color: "green" },
+                        { text: "Suplementar con glutamina acelera obligatoriamente la recuperación en todos los deportistas", color: "red" },
+                        { text: "Los resultados sobre inmunidad y recuperación proteica mediante glutamina exógena son variables", color: "green" },
+                        { text: "La glutamina reemplaza la necesidad de consumir proteínas completas en la dieta", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'El ejercicio de alto nivel requiere protección extra contra el daño celular.',
-                    explanation: 'El estrés oxidativo por radicales libres requiere antioxidantes para proteger las células del deportista.'
+                    tutor: "Repasa lo que dice la evidencia sobre la glutamina aislada frente a una dieta rica en aminoácidos.",
+                    explanation: "Entender que la glutamina no incrementa la masa evita gastos innecesarios."
                 },
                 {
                     type: 'text',
-                    badge: 'Recuperación Muscular',
-                    title: 'Riesgos de la Falta de Descanso',
-                    instruction: 'Analiza qué proceso biológico se impide si no hay un descanso adecuado tras el entrenamiento de fuerza.',
-                    tutor: 'El crecimiento del músculo ocurre durante la pausa, no durante el levantamiento.',
-                    explanation: 'Sin descanso se impide la reparación de microlesiones mediante la síntesis de proteínas musculares.',
+                    badge: "Ineficiencia en la carga",
+                    title: "Problemas del protocolo tradicional de agotamiento",
+                    instruction: "Juzga las desventajas de la fase antigua de restricción severa de carbohidratos con entrenamiento exhaustivo.",
+                    tutor: "Reflexiona sobre las molestias gastrointestinales y la irritabilidad del atleta antes de la prueba.",
+                    explanation: "La fase de agotamiento genera malestar previo sin superar la supercompensación moderna.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['reparac', 'microlesion', 'sintes', 'sin', 'descans', 'se', 'imped', 'mediant', 'protein', 'muscular'];
+                        const roots = ["agotam", "malest", "superc", "fase", "genera", "previo", "supera", "modern", "juzga", "desven"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 }
@@ -786,277 +793,282 @@
             escenarios: [
                 {
                     type: 'text',
-                    badge: 'Preparación Pre-Competitiva',
-                    title: 'El Escenario del Tapering',
-                    instruction: 'Describe la conducta que debe seguir un triatleta siete días antes de su competencia para sobrecompensar glucógeno.',
-                    tutor: 'Se trata de una reducción progresiva del trabajo manteniendo la calidad del esfuerzo.',
-                    explanation: 'El atleta debe disminuir el volumen de entrenamiento progresivamente manteniendo una intensidad elevada.',
+                    badge: "Estrategia en maratón",
+                    title: "Protocolo de carga de 36 a 48 horas sin fase de agotamiento",
+                    instruction: "Resuelve el plan alimentario de 10 a 12 g/kg/día de carbohidratos previo a una competencia aeróbica.",
+                    tutor: "Orienta la reducción del volumen de entrenamiento (tapering) combinada con alta ingesta glucídica.",
+                    explanation: "Aplicar la carga de carbohidratos previa a la maratón maximiza las reservas.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['disminuir', 'volumen', 'intensidad', 'atlet', 'deb', 'entrenamient', 'progresivament', 'manteniend', 'elevad', 'tapering'];
+                        const roots = ["carga", "carboh", "marato", "aplica", "previa", "maximi", "reserv", "resuel", "plan", "alimen"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'traffic',
-                    badge: 'Hidratación en Acción',
-                    title: 'Durante la Competencia',
-                    instruction: 'Evalúa las decisiones de un corredor respecto a la ingesta de líquidos durante una carrera larga.',
+                    badge: "Emergencia hídrica",
+                    title: "Control de tasa de sudoración en clima cálido",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'Se debe esperar a sentir sed para empezar a beber.', color: 'red' },
-                        { text: 'Hay que prevenir una pérdida de peso superior al 2% por sudoración.', color: 'green' },
-                        { text: 'Es necesario beber cantidades importantes de líquidos continuamente.', color: 'green' },
-                        { text: 'Los electrolitos no son necesarios si la actividad dura más de una hora.', color: 'red' }
+                        { text: "Un atleta que perdió 0,8 kg e ingirió 0,5 L en una hora tiene una pérdida estimada de 1,3 L", color: "green" },
+                        { text: "No es necesario reponer sodio si el entrenamiento en calor supera las dos horas seguidas", color: "red" },
+                        { text: "Reponer entre 1,25 y 1,5 litros por kilo perdido acelera la recuperación del déficit hídrico", color: "green" },
+                        { text: "Ingerir agua pura en volúmenes masivos apaga la sed y previene la diuresis excesiva", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'La reposición de agua y sales es crítica para mantener el equilibrio de líquidos.',
-                    explanation: 'Se debe beber líquidos continuamente para evitar la deshidratación y reponer electrolitos perdidos.'
+                    tutor: "Confirma los cálculos de pérdida de sudor e ingesta hídrica proporcional al déficit.",
+                    explanation: "Medir la pérdida de agua, reponer el déficit y sumar sodio recupera al atleta."
                 },
                 {
                     type: 'text',
-                    badge: 'Protección Muscular',
-                    title: 'Decisión de Uso de BCAA',
-                    instruction: 'Ante un entrenamiento en ayunas, ¿cuál es el beneficio de tomar BCAA antes de la sesión?',
-                    tutor: 'Los aminoácidos de cadena ramificada actúan como un escudo en condiciones de baja energía.',
-                    explanation: 'Tomar bcaa antes sirve para proteger los músculos en entrenamientos en ayunas o dieta hipocalórica.',
+                    badge: "Ajuste por malestar",
+                    title: "Uso de maltodextrina en atletas con plenitud gástrica",
+                    instruction: "Precisa la sustitución de carbohidratos complejos por bebidas energéticas de baja osmolaridad.",
+                    tutor: "Abarca la conveniencia de ingerir líquidos ricos en energía cuando el deportista tolera mal los sólidos.",
+                    explanation: "Sustituir sólidos por maltodextrina aporta energía sin residuos ni plenitud molesta.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['proteger', 'muscul', 'hipocaloric', 'tomar', 'bcaa', 'antes', 'sirv', 'entrenamient', 'ayun', 'diet'];
+                        const roots = ["maltod", "residu", "plenit", "sustit", "solido", "aporta", "energi", "molest", "precis", "carboh"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Desayuno Deportivo',
-                    title: 'Opciones Saludables Pre-sesión',
-                    instruction: 'Selecciona los alimentos recomendados para consumir en las mañanas antes de una sesión deportiva.',
+                    badge: "Abordaje de fatiga",
+                    title: "Modificación del plan ante sobreentrenamiento",
+                    instruction: "Puntualiza las tres medidas inmediatas del entrenador cuando el usuario manifiesta cansancio constante.",
                     items: [
-                        { text: 'Plátano', correct: true },
-                        { text: 'Cereales integrales', correct: true },
-                        { text: 'Yogur natural', correct: true },
-                        { text: 'Carnes grasas', correct: false }
+                        { text: "Incrementar los días de descanso completo o activo a un mínimo de dos por semana", correct: true },
+                        { text: "Reducir temporalmente la intensidad y el volumen general del entrenamiento", correct: true },
+                        { text: "Verificar la ingesta adecuada de carbohidratos y proteínas en las comidas principales", correct: true },
+                        { text: "Triplicar la carga de trabajo físico para forzar la adaptación de los músculos", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Busca fuentes de energía de fácil asimilación y nutrientes esenciales.',
-                    explanation: 'El desayuno puede incluir plátano, cereales integrales y yogur natural para un aporte óptimo.'
+                    tutor: "Agrupa el descanso de 2 días, la baja de intensidad y la revisión del aporte nutricional.",
+                    explanation: "Programar descanso, bajar la intensidad y revisar macronutrientes revierte la fatiga."
                 },
                 {
                     type: 'text',
-                    badge: 'Recuperación Estratégica',
-                    title: 'La Ventana Anabólica',
-                    instruction: 'Establece el tiempo ideal para consumir alimentos después del ejercicio para aprovechar la máxima resíntesis.',
-                    tutor: 'Hay un periodo crítico donde el cuerpo es más receptivo a los nutrientes para reparar daños.',
-                    explanation: 'Lo ideal es comer dentro de los 90 minutos posteriores, periodo conocido como ventana anabólica.',
+                    badge: "Potencia e hipertrofia",
+                    title: "Planificación para atleta de levantamiento de pesas",
+                    instruction: "Dictamina la combinación de creatina diaria con dosis proteicas de 2,2 a 2,5 g/kg de peso.",
+                    tutor: "Contempla el soporte para la vía de la fosfocreatina y la síntesis de miofibrillas musculares.",
+                    explanation: "Entrenar la fuerza combinando creatina y proteínas estimula la hipertrofia.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['ventan', 'anabolic', 'minut', 'lo', 'ideal', 'es', 'comer', 'dentr', '90', 'posterior'];
+                        const roots = ["fuerza", "creati", "protei", "entren", "combin", "estimu", "hipert", "dictam", "diaria", "dosis"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'traffic',
-                    badge: 'Dieta Post-esfuerzo',
-                    title: 'Selección de Alimentos',
-                    instruction: 'Evalúa las opciones de comida para un deportista que acaba de terminar un entrenamiento de alta exigencia.',
+                    badge: "Pauta precompetitiva",
+                    title: "Comida de 3 a 4 horas antes de competir",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'La comida debe ser alta en carbohidratos como arroz o pastas.', color: 'green' },
-                        { text: 'Se deben evitar las proteínas para no cargar el riñón.', color: 'red' },
-                        { text: 'El pollo y las legumbres ayudan a reconstruir los músculos.', color: 'green' },
-                        { text: 'Solo se permiten líquidos en las 4 horas posteriores.', color: 'red' }
+                        { text: "La comida precompetitiva debe ser rica en carbohidratos de asimilación variada y baja en grasas", color: "green" },
+                        { text: "Consumir una parrillada abundante dos horas antes de la prueba optimiza el glucógeno", color: "red" },
+                        { text: "En la hora previa es preferible utilizar opciones líquidas para facilitar la digestión", color: "green" },
+                        { text: "El ayuno de 12 horas previas a una carrera aumenta la velocidad de reacción muscular", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'La combinación de energía y construcción es la clave de la recuperación exitosa.',
-                    explanation: 'Consumir arroz y pollo ayuda a reponer glucógeno y reconstruir los músculos fatigados.'
+                    tutor: "Repasa los tiempos digestivos y la preferencia por azúcares y líquidos antes del inicio.",
+                    explanation: "Ofrecer carbohidratos previos, evitar grasas e incorporar líquidos asegura energía."
                 },
                 {
                     type: 'text',
-                    badge: 'Fallo de Rendimiento',
-                    title: 'Hipoglucemia en Resistencia',
-                    instruction: 'En un ejercicio de más de 90 minutos, ¿qué sucede si el deportista no consume carbohidratos?',
-                    tutor: 'El músculo se queda sin su combustible principal y los niveles de azúcar caen.',
-                    explanation: 'Se produce el agotamiento del glucógeno muscular provocando hipoglucemia y una fuerte fatiga.',
+                    badge: "Plan de recuperación",
+                    title: "Elección de menú para la ventana anabólica",
+                    instruction: "Prioriza opciones de comidas que integren carne con arroz, puré de papas o yogur con frutas.",
+                    tutor: "Evalúa la combinación de hidratos de carbono con proteínas magras en los primeros 90 minutos.",
+                    explanation: "Estructurar un menú de recuperación rápida recarga el glucógeno agotado.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['agotamient', 'glucogen', 'fatig', 'se', 'produc', 'muscular', 'provocand', 'hipoglucemi', 'fuert', 'rendimient'];
+                        const roots = ["menu", "recupe", "glucog", "estruc", "rapida", "recarg", "agotad", "priori", "opcion", "comida"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Mejora del Dolor',
-                    title: 'Técnicas de Recuperación',
-                    instruction: 'Selecciona las técnicas recomendadas para acelerar el proceso de recuperación y aliviar el dolor muscular.',
+                    badge: "Descanso integrado",
+                    title: "Programación de técnicas de recuperación activa",
+                    instruction: "Determina los tres métodos complementarios para acelerar el alivio muscular tras una competencia.",
                     items: [
-                        { text: 'Masajes', correct: true },
-                        { text: 'Baños de contraste', correct: true },
-                        { text: 'Rodillos de espuma', correct: true },
-                        { text: 'Ingesta de alcohol', correct: false }
+                        { text: "Practicar descanso activo con caminatas suaves", correct: true },
+                        { text: "yoga o natación ligera", correct: true },
+                        { text: "Utilizar masajes", correct: true },
+                        { text: "rodillos de espuma y baños de contraste frío/calor", correct: true },
+                        { text: "Asegurar horas de sueño nocturno de calidad y desconexión mental", correct: true },
+                        { text: "Mantener entrenamientos de alta intensidad sin días de pausa semanal", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Son métodos físicos que ayudan a liberar la tensión y mejorar la circulación.',
-                    explanation: 'Los masajes, baños de contraste y rodillos de espuma aceleran la recuperación del dolor muscular.'
+                    tutor: "Busca las actividades suaves, las terapias físicas (masaje/contraste) y el sueño reparador.",
+                    explanation: "Combinar descanso activo, terapias de masajes y sueño profundo acelera el alta."
                 },
                 {
                     type: 'text',
-                    badge: 'Tipos de Pausa',
-                    title: 'Descanso Activo vs Completo',
-                    instruction: 'Explica cuándo se debe optar por un descanso completo en lugar de uno activo.',
-                    tutor: 'El descanso total se reserva para los momentos de mayor desgaste físico.',
-                    explanation: 'El descanso completo se elige tras un ejercicio intenso para permitir al cuerpo recuperarse completamente.',
+                    badge: "Suplementación responsable",
+                    title: "Análisis de seguridad e indicación en consulta",
+                    instruction: "Establece los criterios para recomendar suplementación solo tras evaluar analíticas y dieta.",
+                    tutor: "Explica que un atleta con alimentación variada sin restricciones no requiere productos mágicos.",
+                    explanation: "Revisar la analítica previa garantiza la seguridad y corrige todo déficit.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['intens', 'recuperars', 'completament', 'descans', 'complet', 'se', 'elig', 'tras', 'ejercicio', 'permitir'];
+                        const roots = ["analit", "seguri", "defici", "revisa", "previa", "garant", "corrig", "establ", "criter", "recome"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'traffic',
-                    badge: 'Protección Inmune',
-                    title: 'Toma de Antioxidantes',
-                    instruction: 'Evalúa el protocolo de administración de antioxidantes respecto a las horas de entrenamiento.',
+                    badge: "Reposición pos-fuerza",
+                    title: "Carbohidratos y proteínas tras sesión de pesas",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'Se debe separar su ingesta de las horas de entrenamiento.', color: 'green' },
-                        { text: 'Si se entrena por la mañana, tomarlos por la tarde es lo ideal.', color: 'green' },
-                        { text: 'Deben tomarse 15 minutos antes de empezar a correr.', color: 'red' },
-                        { text: 'Fortalecen el sistema inmunológico del deportista.', color: 'green' }
+                        { text: "Consumir carbohidratos pos-fuerza acelera la resíntesis de glucógeno y reduce la fatiga", color: "green" },
+                        { text: "Las sesiones de fuerza no consumen glucógeno por ser exclusivamente anaeróbicas", color: "red" },
+                        { text: "Agregar proteínas a la comida posterior aporta aminoácidos para la reconstrucción muscular", color: "green" },
+                        { text: "Se deben tomar cinco batidos de proteína seguidos para cerrar la ventana anabólica", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'El momento de la toma es crucial para no interferir con las adaptaciones inmediatas del ejercicio.',
-                    explanation: 'Es aconsejable separar la toma de los antioxidantes del entrenamiento para fortalecer el sistema inmunológico.'
+                    tutor: "Considera el efecto glucogenolítico de las pesas y la síntesis proteica de recuperación.",
+                    explanation: "Ingerir carbohidratos y proteínas repara músculos y devuelve la fuerza."
                 }
             ],
             practica: [
                 {
                     type: 'checklist',
-                    badge: 'Sobrecompensación',
-                    title: 'Pasos del Tapering',
-                    instruction: 'Identifica las acciones correctas para realizar un tapering nutricional exitoso en la semana previa.',
+                    badge: "Monitoreo hídrico",
+                    title: "Pasos para registrar el déficit de sudoración",
+                    instruction: "Coordina los tres pasos prácticos para determinar la pérdida de líquido en una sesión de entrenamiento.",
                     items: [
-                        { text: 'Dieta baja en CHO (días -7 al -4)', correct: true },
-                        { text: 'Dieta rica en CHO complejos (últimos 3 días)', correct: true },
-                        { text: 'Mantener intensidad elevada', correct: true },
-                        { text: 'Aumentar el volumen de entreno', correct: false }
+                        { text: "Registrar el peso corporal del deportista justo antes de comenzar la actividad física", correct: true },
+                        { text: "Pesar al atleta al finalizar la sesión secando el sudor y en condiciones comparables", correct: true },
+                        { text: "Sumar el volumen de líquido bebido y restar la orina eliminada durante la prueba", correct: true },
+                        { text: "Multiplicar el peso por diez sin realizar mediciones antes o después del ejercicio", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'El objetivo es vaciar y luego llenar al máximo los depósitos de energía.',
-                    explanation: 'El tapering requiere una dieta baja en carbohidratos inicial y luego una rica para sobrecompensar.'
+                    tutor: "Selecciona el pesaje inicial, el pesaje final seco y el ajuste de líquidos/orina.",
+                    explanation: "Anotar el peso inicial, controlar el final y calcular líquidos obtiene el déficit."
                 },
                 {
                     type: 'text',
-                    badge: 'Rehidratación Post-esfuerzo',
-                    title: 'Protocolo de Ingesta',
-                    instruction: 'Detalla la cantidad de agua y glucosa recomendada para beber inmediatamente después del ejercicio.',
-                    tutor: 'Se debe disolver una cantidad específica de energía en el líquido de reposición.',
-                    explanation: 'Se debe beber de 1,5 a 2 litros con 50-70 gramos de glucosa por cada litro.',
+                    badge: "Protocolo de creatina",
+                    title: "Esquema de administración de 3 a 5 gramos",
+                    instruction: "Instruye la forma de ingerir la creatina monohidratada de manera diaria y continuada.",
+                    tutor: "Detalla el consumo constante sin necesidad de fases de carga complejas ni interrupciones a los 30 días.",
+                    explanation: "Seguir el protocolo de creatina de forma diario mantiene saturados los depósitos.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['1,5', '2', 'litr', 'gram', 'deb', 'beber', '50-70', 'glucosa', 'cad', 'rehidratac'];
+                        const roots = ["protoc", "creati", "diario", "seguir", "forma", "mantie", "satura", "deposi", "instru", "ingeri"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'blanks',
                     anyOrder: false,
-                    badge: 'Soporte Inmune',
-                    title: 'Dosis de L-Arginina',
-                    instruction: 'Completa la recomendación de ingesta para este aminoácido dilatador.<br><br>Se recomienda tomar ___ g de L-Arginina en los días de entrenamiento, o a diario si se entrena más de ___ veces por semana.',
-                    blanks: ['3', 'tres'],
-                    tutor: 'Este suplemento mejora el aporte de nutrientes a los músculos.',
-                    explanation: 'Tomar 3 g de arginina mejora el flujo sanguíneo, especialmente si se entrena más de tres veces.'
+                    badge: "Uso de cafeína",
+                    title: "Cronograma de toma pre-entrenamiento",
+                    instruction: "Completar la frase<br><br>La dosis de cafeína o guaraná se administra exactamente _____ hora antes de iniciar el ejercicio, logrando el pico de estimulación sobre la _________ y la concentración del __________.",
+                    blanks: ["una", "velocidad", "deportista"],
+                    tutor: "Recuerda el tiempo en minutos/horas antes del esfuerzo y los efectos cognitivos/motores.",
+                    explanation: "Tomar el estimulante una hora antes eleva la velocidad y atención del deportista."
                 },
                 {
                     type: 'traffic',
-                    badge: 'Suplementación Básica',
-                    title: 'Administración de Creatina',
-                    instruction: 'Evalúa las normas prácticas para el uso de creatina.',
+                    badge: "Dosificación hídrica",
+                    title: "Reposición pos-ejercicio de 1,25 a 1,5 L/kg",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'Debe tomarse a diario siempre a la misma hora.', color: 'green' },
-                        { text: 'Se recomienda tomarla por un máximo de 30 días.', color: 'green' },
-                        { text: 'Es obligatorio tomarla solo 10 minutos antes del entreno.', color: 'red' },
-                        { text: 'Aumenta significativamente el rendimiento y la recuperación.', color: 'green' }
+                        { text: "Si un deportista pierde 1 kg debe ingerir entre 1,25 y 1,5 litros de líquido en las horas posteriores", color: "green" },
+                        { text: "Beber medio vaso de agua es suficiente para reponer dos kilogramos de peso perdidos por sudor", color: "red" },
+                        { text: "Distribuir la ingesta hídrica de recuperación facilita la retención y evita molestias", color: "green" },
+                        { text: "Toda la reposición debe hacerse mediante bebidas alcohólicas frías para desinflamar", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'No hay cambios sustanciales entre tomarla antes o después, lo importante es la constancia diaria.',
-                    explanation: 'La creatina se toma a diario por 30 días para aumentar el rendimiento y recuperación.'
+                    tutor: "Repasa la equivalencia de 1 kg perdido.",
+                    explanation: "Reponer entre 1,25 y 1,5 litros por kilo corrige la deshidratación."
                 },
                 {
                     type: 'text',
-                    badge: 'Reparación Celular',
-                    title: 'Ingesta de Glutamina',
-                    instruction: 'Describe la dosis diaria y la temperatura de consumo ideal para la glutamina.',
-                    tutor: 'El calor puede disminuir la efectividad de este aminoácido reparador.',
-                    explanation: 'Se recomiendan 20 g al día tomados en frío para reparar tejidos de forma óptima.',
+                    badge: "Ventana anabólica",
+                    title: "Prescripción de 1,2 g/kg/h de carbohidratos",
+                    instruction: "Prescribe la pauta de recarga rápida de glucógeno entre sesiones exigentes separadas por menos de 4 horas.",
+                    tutor: "Abarca la ingesta de 1,2 g de CHO por kilo de peso corporal cada hora durante las primeras horas.",
+                    explanation: "Aprovechar la ventana aportando carbohidratos acelera la recuperación muscular.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['20', 'gram', 'fri', 'reparar', 'se', 'recomiendan', 'dia', 'tomad', 'tejid', 'form'];
+                        const roots = ["ventan", "carboh", "recupe", "aprove", "aporta", "aceler", "muscul", "prescr", "pauta", "recarg"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Reposición de Glucógeno',
-                    title: 'Comida Post-esfuerzo Inmediata',
-                    instruction: 'Selecciona los alimentos que optimizan la resíntesis de energía en las horas posteriores al ejercicio.',
+                    badge: "Organización del menú",
+                    title: "Armado de colaciones pre y post entrenamiento",
+                    instruction: "Compila las tres opciones de snacks saludables indicados para consumir antes o después de entrenar.",
                     items: [
-                        { text: 'Ensalada con arroz', correct: true },
-                        { text: 'Yogur de frutas', correct: true },
-                        { text: 'Banana', correct: true },
-                        { text: 'Frituras de carne', correct: false }
+                        { text: "Porción de fruta fresca como banana", correct: true },
+                        { text: "manzana o pera acompañada de avena", correct: true },
+                        { text: "Yogur natural con frutos secos", correct: true },
+                        { text: "dátiles o cereales sin azúcares añadidos", correct: true },
+                        { text: "Plato de arroz o papas al horno con pechuga de pollo o huevo", correct: true },
+                        { text: "Frituras industriales con crema de leche y embutidos grasos", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Prioriza combinaciones que aporten carbohidratos de asimilación rápida e intermedia.',
-                    explanation: 'La ensalada con arroz, el yogur y la banana reponen las reservas de glucógeno post-ejercicio.'
+                    tutor: "Busca las frutas/avena, el yogur/frutos secos y el plato de arroz/papa con proteína magra.",
+                    explanation: "Seleccionar fruta, integrar yogur con cereales y servir arroz nutre la sesión."
                 },
                 {
                     type: 'text',
-                    badge: 'Estimulación Central',
-                    title: 'Protocolo de Cafeína',
-                    instruction: 'Indica el tiempo de antelación recomendado para tomar cafeína antes del ejercicio.',
-                    tutor: 'Sus efectos sobre la concentración y velocidad de respuesta requieren un tiempo de absorción.',
-                    explanation: 'El momento óptimo es una hora antes, aprovechando sus efectos estimulantes para mejorar el rendimiento.',
+                    badge: "Planilla de seguimiento",
+                    title: "Registro de datos nutricionales y de descanso",
+                    instruction: "Guía la confección de la planilla semanal donde el atleta anota comidas, agua, suplementos y horas de sueño.",
+                    tutor: "Ordena registrar los gramos de proteína, los litros de agua, la creatina y la calidad del sueño diario.",
+                    explanation: "Volcar la planilla de seguimiento evaluando el descanso consolida los progresos.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['hor', 'estimulant', 'rendimient', 'moment', 'optim', 'es', 'un', 'antes', 'aprovechand', 'efect'];
+                        const roots = ["planil", "seguim", "descan", "volcar", "evalua", "consol", "progre", "guia", "confec", "semana"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'traffic',
-                    badge: 'Optimización del Esfuerzo',
-                    title: 'Uso de L-Citrullina',
-                    instruction: 'Evalúa el protocolo de dosificación de la citrulina para mejorar la toma de oxígeno.',
+                    badge: "Descanso semanal",
+                    title: "Integración de días de reposo activo y completo",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'La dosis recomendada varía entre los 5 y los 10 g.', color: 'green' },
-                        { text: 'Se puede dividir en dos tomas: mañana y antes de entrenar.', color: 'green' },
-                        { text: 'Debe tomarse exactamente 3 horas después del ejercicio.', color: 'red' },
-                        { text: 'Se recomienda 45 minutos antes del inicio de la actividad.', color: 'green' }
+                        { text: "Reservar al menos dos días por semana para descanso activo o completo previene lesiones", color: "green" },
+                        { text: "Entrenar a máxima intensidad los siete días del mesociclo es indispensable para progresar", color: "red" },
+                        { text: "El descanso activo con caminatas suaves favorece el flujo sanguíneo y la recuperación", color: "green" },
+                        { text: "Dormir cuatro horas por noche es suficiente si se consumen suplementos estimulantes", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Este aminoácido ayuda a optimizar el esfuerzo si se administra previo al inicio.',
-                    explanation: 'La citrulina en dosis de 5-10 g optimiza el esfuerzo si se toma antes de entrenar.'
+                    tutor: "Considera la planificación de descansos obligatorios dentro del microciclo de entrenamiento.",
+                    explanation: "Incluir dos días de descanso, practicar movilidad activa y cuidar el sueño previene el desgaste."
                 },
                 {
                     type: 'text',
-                    badge: 'Frecuencia Alimentaria',
-                    title: 'Planificación de Comidas',
-                    instruction: 'Explica cómo debe organizar su alimentación diaria un deportista con altos requerimientos calóricos.',
-                    tutor: 'No basta con las ingestas tradicionales; se requieren apoyos extras según el horario.',
-                    explanation: 'Debe realizar las cuatro comidas principales y una o más colaciones según su entrenamiento.',
+                    badge: "Pauta de L-citrulina",
+                    title: "Dosificación de 5 a 10 gramos pre-ejercicio",
+                    instruction: "Desglosa la forma de administrar la L-citrulina dividida en dos tomas o 30-45 minutos antes de entrenar.",
+                    tutor: "Enseña a fraccionar la dosis matutina y previa al esfuerzo para optimizar el flujo sanguíneo.",
+                    explanation: "Ajustar la L-citrulina mediante una dosificación en dos tomas mejora el transporte.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['cuatr', 'comid', 'colacion', 'deb', 'realizar', 'principal', 'un', 'mas', 'segun', 'entrenamient'];
+                        const roots = ["citrul", "dosifi", "tomas", "ajusta", "median", "mejora", "transp", "desglo", "forma", "admini"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Higiene del Sueño',
-                    title: 'Acciones para un Descanso Efectivo',
-                    instruction: 'Selecciona las acciones prácticas para maximizar la recuperación nocturna del deportista.',
+                    badge: "Cierre del plan",
+                    title: "Reevaluación de metas y ajustes del programa",
+                    instruction: "Reúne las tres acciones finales para consolidar la estrategia nutricional e hídrica del atleta.",
                     items: [
-                        { text: 'Desconectar antes de acostarse', correct: true },
-                        { text: 'Mantenerse hidratado', correct: true },
-                        { text: 'Practicar técnicas de relajación', correct: true },
-                        { text: 'Entrenar duro a medianoche', correct: false }
+                        { text: "Cotejar la evolución del peso corporal", correct: true },
+                        { text: "la fuerza y los niveles de energía del usuario", correct: true },
+                        { text: "Ajustar los gramos de carbohidratos y proteínas según la nueva fase de entrenamiento", correct: true },
+                        { text: "Programar la siguiente medición de tasa de sudoración y revisión de analíticas", correct: true },
+                        { text: "Eliminar todo aporte de carbohidratos y agua durante los días de competencia", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'El descanso no es solo dormir; requiere una preparación física y mental previa.',
-                    explanation: 'Desconectar, mantenerse hidratado y usar técnicas de relajación aseguran un descanso efectivo para el atleta.'
+                    tutor: "Selecciona la revisión de fuerza/peso, el reajuste de macronutrientes y la fecha de reevaluación.",
+                    explanation: "Analizar la evolución, ajustar macronutrientes y fijar reevaluaciones cierra el plan."
                 }
             ]
         };
 
-        let currentModule = '';
+let currentModule = '';
         let currentIndex = 0;
         let attemptCount = 0;
         let lastAudioModule = null;
